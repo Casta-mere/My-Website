@@ -76,7 +76,10 @@ const config = {
           copyright: `Copyright © 2022-${new Date().getFullYear()} Castamere`,
           title: 'Castamere',
           description: 'Castamere',
-          limit: null,
+          // The site is moving off the metered CDN onto the ECS's ~3 Mbps line,
+          // where feeds are polled thousands of times a day: keep only the latest
+          // 10 posts (full text) instead of every post.
+          limit: 10,
           createFeedItems: async (params) => {
             const { blogPosts, defaultCreateFeedItems, ...rest } = params;
             return defaultCreateFeedItems({
